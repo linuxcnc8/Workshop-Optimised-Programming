@@ -6,7 +6,8 @@ following this repository's own rules (`CLAUDE.md`, `docs/wop_03_conventions.md`
 manual, the requirements and the tests in step, and the full suite was green before each commit.
 
 This file is for the author, to see what changed and why, and to merge what he wants. Each feature is in its own
-commit (or two), so commits can be picked one by one. `git log 82a637d..bigblue-changes` lists them;
+commit (or two), so commits can be picked one by one. The work first went onto the side branches `step-import` and `toolpath-limits`;
+they are now all on `bigblue-changes` (the rows below still say which branch a change started on). `git log 82a637d..bigblue-changes` lists them;
 `git diff 82a637d bigblue-changes` shows everything.
 
 ## At a glance
@@ -32,8 +33,9 @@ commit (or two), so commits can be picked one by one. `git log 82a637d..bigblue-
 | branch `toolpath-limits` (fix) | Fix: a cut doubled loops of no area with every strip (the user's left-hand VNMG project: minutes and gigabytes while planning); the picture no longer fails on a tool that a newer change removed | — |
 | branch `toolpath-limits` | Toolpath limits: Z+ / Z- / X on a turning contour block, X on a facing block, dashed in the picture; fixes at the Z limits; plunge mode; finishing allowance X / Z | B30-B34 |
 
-About 52 files, +2100 / -130 lines, of which more than half are tests, docs and the manual. No new library. None of the
-mypyc-compiled modules (`wop/core/compiled.py`) were touched. Only run on Linux (Python 3.13, PySide6, offscreen Qt
+About 98 files, +8700 / -240 lines, of which more than half are tests, docs and the manual. No new library. Of the
+mypyc-compiled modules (`wop/core/compiled.py`) only `wop/core/geometry/removal.py` changed (6 lines, commit `2b61911`), so
+the compiled build must be rebuilt. Only run on Linux (Python 3.13, PySide6, offscreen Qt
 tests); the Windows build was not tried.
 
 ## Behaviour that changes for existing users
