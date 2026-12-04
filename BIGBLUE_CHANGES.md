@@ -339,4 +339,36 @@ offsets, `threading_style = synced_passes`, footer G97/M9/M30), and two presets 
   (new constants were put in the thread section, below `NOT_EDITABLE_BELOW`), `wop/ui/block_forms.py`,
   `docs/wop_02_requirements.md` (new IDs C16, N54 to N60, O35, O36, X16; if they clash with IDs used upstream, renumber
   them here, never upstream).
+- The later work (STEP / DXF import, toolpath limits, plunge mode, allowance X / Z, Roughing tick, the roughing and check
+  fixes) builds on the threading commits and is mostly new files (`wop/core/turned_profile.py`, `wop/adapters/step_*.py`,
+  `wop/core/blocks/toolpath_limits.py`, `wop/core/analytic/finish_modes.py`, `path_trim.py`, `allowance_xz.py`,
+  `wop/core/sketch/auto_relations.py`). Changed upstream files with the most lines: `wop/core/blocks/turning_contour.py`,
+  `wop/core/analytic/cut_operations.py`, `roughing_cuts.py`, `wop/core/verify.py`, `wop/core/blocks/facing.py`. New IDs:
+  B30 to B35, C17, C18.
+- `wop/core/geometry/removal.py` (compiled) changed in `2b61911`: run `tools/build_compiled.py` again (or `--clean`)
+  before the tests, or `tests/test_compiled_current.py` fails.
 - After a merge: run `tools/make_*.py` for the examples, then the suite.
+
+## Working on this with Claude Code
+
+Nothing extra is needed: the repository's own `CLAUDE.md` and `docs/wop_0*.md` were kept in step with every commit, so
+Claude Code on your subscription reads the same rules it was written under. No private notes, settings or chat logs of
+the user are in the branch. To start:
+
+```
+git remote add bigblue https://github.com/linuxcnc8/Workshop-Optimised-Programming.git
+git fetch bigblue
+git switch -c review-bigblue bigblue/bigblue-changes
+```
+
+then in Claude Code, from the project root, for example:
+
+> Read CLAUDE.md, then BIGBLUE_CHANGES.md. Walk me through the commits in `git log 82a637d..HEAD` one at a time: what
+> each changes, whether it keeps my rules, and what I should try in the window. Don't change anything yet.
+
+Points worth telling it:
+- Run the suite with an empty settings folder (on Linux `XDG_CONFIG_HOME=<empty dir>`), otherwise your own presets in
+  `conventions.json` change the example tests.
+- Rebuild the compiled core first (see Merging).
+- To take only some features, cherry-pick their commits in order (the table at the top lists them); the threading ones
+  depend on each other, and the later turning work depends on `step-import`.
